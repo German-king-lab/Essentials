@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WasteWise AI — Discover the Hidden Value in Waste</title>
+    <meta name="description"
+        content="AI-powered waste scanner that reveals the economic value of discarded items. Upload a photo and discover what your waste is worth.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles2.css">
+</head>
+
+<body>
+    <!-- Rainbow Scroll Progress Bar -->
+    <div id="scroll-progress" class="scroll-progress-bar"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <span class="logo-icon">♻️</span>
+                <span class="logo-text">Waste<span class="logo-highlight">Wise</span></span>
+            </a>
+            <div class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#how-it-works">How It Works</a>
+                <a href="#impact">Impact</a>
+                <a href="#preview">Preview</a>
+                <button class="btn-login" onclick="openAuthModal('login')">Log In</button>
+                <button class="btn-signup" onclick="openAuthModal('signup')">Get Started</button>
+            </div>
+            <button class="nav-hamburger" id="hamburger" onclick="toggleMobileMenu()">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#features" onclick="toggleMobileMenu()">Features</a>
+        <a href="#how-it-works" onclick="toggleMobileMenu()">How It Works</a>
+        <a href="#impact" onclick="toggleMobileMenu()">Impact</a>
+        <a href="#preview" onclick="toggleMobileMenu()">Preview</a>
+        <button class="btn-login" onclick="toggleMobileMenu();openAuthModal('login')">Log In</button>
+        <button class="btn-signup" onclick="toggleMobileMenu();openAuthModal('signup')">Get Started</button>
+    </div>
+
+    <!-- HOME PAGE SECTIONS -->
+    <main id="homePage">
+
+        <!-- HERO SECTION -->
+        <section class="hero-section" id="hero">
+            <div class="hero-bg-orbs">
+                <div class="orb orb-1"></div>
+                <div class="orb orb-2"></div>
+                <div class="orb orb-3"></div>
+            </div>
+            <div class="hero-content">
+                <div class="hero-text">
+                    <div class="hero-badge reveal-up">🌍 Sustainable Future Starts Here</div>
+                    <h1 class="hero-title reveal-up">
+                        Discover the <span class="gradient-text">Hidden Value</span> in What You Throw Away
+                    </h1>
+                    <p class="hero-subtitle reveal-up">
+                        Our AI scans your waste, identifies reusable materials, and shows you the actual economic value
+                        — turning trash into treasure while saving the planet.
+                    </p>
+                    <div class="hero-actions reveal-up">
+                        <button class="btn-primary btn-glow" onclick="openAuthModal('signup')">
+                            <span>Start Scanning Free</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M5 12h14M12 5l7 7-7 7" />
+                            </svg>
+                        </button>
+                        <button class="btn-secondary"
+                            onclick="document.getElementById('how-it-works').scrollIntoView({behavior:'smooth'})">
+                            See How It Works
+                        </button>
+                    </div>
+                    <div class="hero-stats reveal-up">
+                        <div class="hero-stat">
+                            <span class="stat-number counter" data-target="15000">0</span>
+                            <span class="stat-label">Items Scanned</span>
+                        </div>
+                        <div class="hero-stat">
+                            <span class="stat-number">₹<span class="counter" data-target="2500000">0</span></span>
+                            <span class="stat-label">Value Recovered</span>
+                        </div>
+                        <div class="hero-stat">
+                            <span class="stat-number"><span class="counter" data-target="8500">0</span>kg</span>
+                            <span class="stat-label">CO₂ Saved</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-visual" id="heroCards">
+                    <div class="hero-card-stack" id="cardStack">
+                        <div class="hero-card card-back-2 glass-card">
+                            <div class="card-scan-line"></div>
+                            <div class="card-content-mini">
+                                <div class="card-icon">🔩</div>
+                                <span>Scrap Metal</span>
+                                <span class="card-value">₹800</span>
+                            </div>
+                        </div>
+                        <div class="hero-card card-back-1 glass-card">
+                            <div class="card-scan-line"></div>
+                            <div class="card-content-mini">
+                                <div class="card-icon">🪑</div>
+                                <span>Old Furniture</span>
+                                <span class="card-value">₹1200</span>
+                            </div>
+                        </div>
+                        <div class="hero-card card-front glass-card">
+                            <div class="card-header">
+                                <div class="card-badge">AI Detected</div>
+                                <div class="card-confidence">98% Match</div>
+                            </div>
+                            <div class="card-image-placeholder">
+                                <div class="scan-animation">
+                                    <div class="scan-line-anim"></div>
+                                </div>
+                                <span class="card-emoji-large">💻</span>
+                            </div>
+                            <div class="card-details">
+                                <h3>Old Laptop</h3>
+                                <div class="card-detail-row">
+                                    <span class="detail-label">Condition</span>
+                                    <span class="detail-value condition-repairable">Repairable</span>
+                                </div>
+                                <div class="card-detail-row">
+                                    <span class="detail-label">Estimated Value</span>
+                                    <span class="detail-value value-highlight">₹2,500</span>
+                                </div>
+                                <div class="card-detail-row">
+                                    <span class="detail-label">Best Option</span>
+                                    <span class="detail-value">🔧 Repair Center — 1.2km</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="scroll-indicator reveal-up">
+                <span>Scroll to explore</span>
+                <div class="scroll-arrow">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 5v14M5 12l7 7 7-7" />
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- SDG / WHY SECTION -->
+        <section class="section sdg-section" id="sdg">
+            <div class="section-container">
+                <div class="section-header reveal-up">
+                    <span class="section-tag">🌱 Sustainable Development</span>
+                    <h2 class="section-title">Why <span class="gradient-text">WasteWise</span> Matters</h2>
+                    <p class="section-desc">Every item you scan contributes to a cleaner planet and a circular economy.
+                        Here's how we align with the UN Sustainable Development Goals.</p>
+                </div>
+                <div class="sdg-grid">
+                    <div class="sdg-card glass-card reveal-up stagger" data-delay="0">
+                        <div class="sdg-icon-wrap" style="--accent: #E5243B;">
+                            <span class="sdg-number">12</span>
+                        </div>
+                        <h3>Responsible Consumption</h3>
+                        <p>Extend product lifetimes by connecting waste with repair centers and recyclers, reducing
+                            unnecessary consumption.</p>
+                    </div>
+                    <div class="sdg-card glass-card reveal-up stagger" data-delay="1">
+                        <div class="sdg-icon-wrap" style="--accent: #FD9D24;">
+                            <span class="sdg-number">13</span>
+                        </div>
+                        <h3>Climate Action</h3>
+                        <p>Every recycled item reduces CO₂ emissions. Our AI calculates the exact carbon impact of each
+                            scan.</p>
+                    </div>
+                    <div class="sdg-card glass-card reveal-up stagger" data-delay="2">
+                        <div class="sdg-icon-wrap" style="--accent: #BF8B2E;">
+                            <span class="sdg-number">11</span>
+                        </div>
+                        <h3>Sustainable Cities</h3>
+                        <p>Map nearby recycling centers, creating a network that makes sustainable living accessible to
+                            everyone.</p>
+                    </div>
+                    <div class="sdg-card glass-card reveal-up stagger" data-delay="3">
+                        <div class="sdg-icon-wrap" style="--accent: #A21942;">
+                            <span class="sdg-number">8</span>
+                        </div>
+                        <h3>Economic Growth</h3>
+                        <p>Unlock hidden economic value from waste — creating micro-income channels and supporting local
+                            repair businesses.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FEATURES SECTION -->
+        <section class="section features-section" id="features">
+            <div class="section-container">
+                <div class="section-header reveal-up">
+                    <span class="section-tag">✨ Core Features</span>
+                    <h2 class="section-title">Powerful AI, <span class="gradient-text">Simple Experience</span></h2>
+                    <p class="section-desc">Everything you need to turn waste into value — powered by cutting-edge
+                        computer vision.</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card glass-card reveal-left stagger" data-delay="0">
+                        <div class="feature-icon-wrap">
+                            <span class="feature-icon">📷</span>
+                        </div>
+                        <h3>Upload & Scan</h3>
+                        <p>Simply take a photo of any waste item. Our AI processes it instantly using advanced computer
+                            vision.</p>
+                        <div class="feature-glow"></div>
+                    </div>
+                    <div class="feature-card glass-card reveal-left stagger" data-delay="1">
+                        <div class="feature-icon-wrap">
+                            <span class="feature-icon">🧠</span>
+                        </div>
+                        <h3>AI Detection</h3>
+                        <p>Identifies object type, material composition, and condition — from electronics to plastics to
+                            metals.</p>
+                        <div class="feature-glow"></div>
+                    </div>
+                    <div class="feature-card glass-card reveal-left stagger" data-delay="2">
+                        <div class="feature-icon-wrap">
+                            <span class="feature-icon">💰</span>
+                        </div>
+                        <h3>Value Estimation</h3>
+                        <p>Get real-time market value estimates. Know exactly what your waste is worth before recycling
+                            or repairing.</p>
+                        <div class="feature-glow"></div>
+                    </div>
+                    <div class="feature-card glass-card reveal-left stagger" data-delay="3">
+                        <div class="feature-icon-wrap">
+                            <span class="feature-icon">📍</span>
+                        </div>
+                        <h3>Nearby Recyclers</h3>
+                        <p>Find the closest recycling centers, repair shops, and scrap dealers on an interactive map.
+                        </p>
+                        <div class="feature-glow"></div>
+                    </div>
+                    <div class="feature-card glass-card reveal-left stagger" data-delay="4">
+                        <div class="feature-icon-wrap">
+                            <span class="feature-icon">🌿</span>
+                        </div>
+                        <h3>Carbon Tracker</h3>
+                        <p>Track your environmental impact. See exactly how much CO₂ you've saved with every recycled
+                            item.</p>
+                        <div class="feature-glow"></div>
+                    </div>
+                    <div class="feature-card glass-card reveal-left stagger" data-delay="5">
+                        <div class="feature-icon-wrap">
+                            <span class="feature-icon">📊</span>
+                        </div>
+                        <h3>Smart Dashboard</h3>
+                        <p>Track all your scans, earnings, and environmental impact on a beautiful, personalized
+                            dashboard.</p>
+                        <div class="feature-glow"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HOW IT WORKS -->
+        <section class="section how-section" id="how-it-works">
+            <div class="section-container">
+                <div class="section-header reveal-up">
+                    <span class="section-tag">🔄 How It Works</span>
+                    <h2 class="section-title">Three Steps to <span class="gradient-text">Discover Value</span></h2>
+                </div>
+                <div class="steps-container">
+                    <div class="step-card glass-card reveal-scale stagger" data-delay="0">
+                        <div class="step-number">01</div>
+                        <div class="step-icon-large">📸</div>
+                        <h3>Capture</h3>
+                        <p>Take a photo of the waste item using your phone camera or upload an existing image.</p>
+                        <div class="step-connector"></div>
+                    </div>
+                    <div class="step-card glass-card reveal-scale stagger" data-delay="1">
+                        <div class="step-number">02</div>
+                        <div class="step-icon-large">🤖</div>
+                        <h3>Analyze</h3>
+                        <p>Our AI identifies the object, classifies materials, assesses condition, and calculates
+                            economic value.</p>
+                        <div class="step-connector"></div>
+                    </div>
+                    <div class="step-card glass-card reveal-scale stagger" data-delay="2">
+                        <div class="step-number">03</div>
+                        <div class="step-icon-large">💎</div>
+                        <h3>Discover</h3>
+                        <p>Get detailed results with value estimates, nearby recycling options, and your CO₂ impact
+                            saved.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- IMPACT / STATS SECTION -->
+        <section class="section impact-section" id="impact">
+            <div class="section-container">
+                <div class="section-header reveal-up">
+                    <span class="section-tag">📈 Our Impact</span>
+                    <h2 class="section-title">Making a <span class="gradient-text">Real Difference</span></h2>
+                    <p class="section-desc">Numbers that tell our story of turning waste into value and saving the
+                        environment.</p>
+                </div>
+                <div class="impact-grid">
+                    <div class="impact-card glass-card reveal-up stagger" data-delay="0">
+                        <div class="impact-number">
+                            <span class="counter" data-target="50000">0</span>+
+                        </div>
+                        <div class="impact-label">Items Scanned</div>
+                        <div class="impact-bar-wrap">
+                            <div class="impact-bar" data-width="85" style="--bar-color: #00d4aa;"></div>
+                        </div>
+                    </div>
+                    <div class="impact-card glass-card reveal-up stagger" data-delay="1">
+                        <div class="impact-number">
+                            ₹<span class="counter" data-target="5000000">0</span>
+                        </div>
+                        <div class="impact-label">Value Recovered</div>
+                        <div class="impact-bar-wrap">
+                            <div class="impact-bar" data-width="72" style="--bar-color: #7c5cfc;"></div>
+                        </div>
+                    </div>
+                    <div class="impact-card glass-card reveal-up stagger" data-delay="2">
+                        <div class="impact-number">
+                            <span class="counter" data-target="12000">0</span>kg
+                        </div>
+                        <div class="impact-label">CO₂ Emissions Saved</div>
+                        <div class="impact-bar-wrap">
+                            <div class="impact-bar" data-width="68" style="--bar-color: #00b4d8;"></div>
+                        </div>
+                    </div>
+                    <div class="impact-card glass-card reveal-up stagger" data-delay="3">
+                        <div class="impact-number">
+                            <span class="counter" data-target="3200">0</span>+
+                        </div>
+                        <div class="impact-label">Users Joined</div>
+                        <div class="impact-bar-wrap">
+                            <div class="impact-bar" data-width="55" style="--bar-color: #ff6b6b;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PREVIEW DASHBOARD SECTION -->
+        <section class="section preview-section" id="preview">
+            <div class="section-container">
+                <div class="section-header reveal-up">
+                    <span class="section-tag">👀 Sneak Peek</span>
+                    <h2 class="section-title">Your <span class="gradient-text">Personal Dashboard</span></h2>
+                    <p class="section-desc">After signing up, unlock the full power of WasteWise AI with your personal
+                        waste scanning dashboard.</p>
+                </div>
+                <div class="preview-dashboard glass-card reveal-scale">
+                    <div class="preview-header">
+                        <div class="preview-dots">
+                            <span class="dot dot-red"></span>
+                            <span class="dot dot-yellow"></span>
+                            <span class="dot dot-green"></span>
+                        </div>
+                        <span class="preview-title">WasteWise Dashboard</span>
+                    </div>
+                    <div class="preview-body">
+                        <div class="preview-sidebar">
+                            <div class="preview-nav-item active">📊 Overview</div>
+                            <div class="preview-nav-item">📷 Scan</div>
+                            <div class="preview-nav-item">📍 Map</div>
+                            <div class="preview-nav-item">📜 History</div>
+                        </div>
+                        <div class="preview-main">
+                            <div class="preview-stats-row">
+                                <div class="preview-stat-card">
+                                    <span class="preview-stat-label">Total Scans</span>
+                                    <span class="preview-stat-value counter" data-target="127">0</span>
+                                </div>
+                                <div class="preview-stat-card">
+                                    <span class="preview-stat-label">Value Found</span>
+                                    <span class="preview-stat-value">₹<span class="counter"
+                                            data-target="34500">0</span></span>
+                                </div>
+                                <div class="preview-stat-card">
+                                    <span class="preview-stat-label">CO₂ Saved</span>
+                                    <span class="preview-stat-value"><span class="counter"
+                                            data-target="156">0</span>kg</span>
+                                </div>
+                            </div>
+                            <div class="preview-chart-section">
+                                <h4>Weekly Scan Activity</h4>
+                                <div class="preview-bars">
+                                    <div class="preview-bar-col">
+                                        <div class="preview-bar" data-height="40">
+                                            <div class="bar-fill"></div>
+                                        </div>
+                                        <span>Mon</span>
+                                    </div>
+                                    <div class="preview-bar-col">
+                                        <div class="preview-bar" data-height="65">
+                                            <div class="bar-fill"></div>
+                                        </div>
+                                        <span>Tue</span>
+                                    </div>
+                                    <div class="preview-bar-col">
+                                        <div class="preview-bar" data-height="35">
+                                            <div class="bar-fill"></div>
+                                        </div>
+                                        <span>Wed</span>
+                                    </div>
+                                    <div class="preview-bar-col">
+                                        <div class="preview-bar" data-height="80">
+                                            <div class="bar-fill"></div>
+                                        </div>
+                                        <span>Thu</span>
+                                    </div>
+                                    <div class="preview-bar-col">
+                                        <div class="preview-bar" data-height="55">
+                                            <div class="bar-fill"></div>
+                                        </div>
+                                        <span>Fri</span>
+                                    </div>
+                                    <div class="preview-bar-col">
+                                        <div class="preview-bar" data-height="90">
+                                            <div class="bar-fill"></div>
+                                        </div>
+                                        <span>Sat</span>
+                                    </div>
+                                    <div class="preview-bar-col">
+                                        <div class="preview-bar" data-height="70">
+                                            <div class="bar-fill"></div>
+                                        </div>
+                                        <span>Sun</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="preview-recent">
+                                <h4>Recent Scans</h4>
+                                <div class="preview-scan-item">
+                                    <span class="scan-emoji">💻</span>
+                                    <div class="scan-info">
+                                        <span class="scan-name">Old Laptop</span>
+                                        <span class="scan-detail">Repairable · ₹2,500</span>
+                                    </div>
+                                    <span class="scan-badge badge-repair">Repair</span>
+                                </div>
+                                <div class="preview-scan-item">
+                                    <span class="scan-emoji">🧴</span>
+                                    <div class="scan-info">
+                                        <span class="scan-name">Plastic Bottles (x5)</span>
+                                        <span class="scan-detail">Recyclable · ₹15</span>
+                                    </div>
+                                    <span class="scan-badge badge-recycle">Recycle</span>
+                                </div>
+                                <div class="preview-scan-item">
+                                    <span class="scan-emoji">🔩</span>
+                                    <div class="scan-info">
+                                        <span class="scan-name">Scrap Metal Pieces</span>
+                                        <span class="scan-detail">Sellable · ₹350</span>
+                                    </div>
+                                    <span class="scan-badge badge-sell">Sell</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="preview-cta reveal-up">
+                    <button class="btn-primary btn-glow btn-large" onclick="openAuthModal('signup')">
+                        Unlock Your Dashboard
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA / FOOTER SECTION -->
+        <section class="section cta-section">
+            <div class="section-container">
+                <div class="cta-content glass-card reveal-scale">
+                    <h2>Ready to Discover What Your Waste is Worth?</h2>
+                    <p>Join thousands of users turning their trash into treasure while saving the planet.</p>
+                    <button class="btn-primary btn-glow btn-large" onclick="openAuthModal('signup')">
+                        Get Started — It's Free
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <div class="footer-container">
+                <div class="footer-brand">
+                    <span class="logo-icon">♻️</span>
+                    <span class="logo-text">Waste<span class="logo-highlight">Wise</span></span>
+                    <p>AI-powered waste value discovery for a sustainable future.</p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Product</h4>
+                    <a href="#features">Features</a>
+                    <a href="#how-it-works">How it Works</a>
+                    <a href="#preview">Dashboard</a>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Company</h4>
+                    <a href="#">About Us</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Blog</a>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Legal</h4>
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                    <a href="#">Contact</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 WasteWise AI. All rights reserved. Built for a greener planet 🌍</p>
+            </div>
+        </footer>
+    </main>
+
+    <!-- AUTH MODAL -->
+    <div class="modal-overlay" id="authModal">
+        <div class="auth-modal glass-card">
+            <button class="modal-close" onclick="closeAuthModal()">&times;</button>
+            <div class="auth-tabs">
+                <button class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')">Log In</button>
+                <button class="auth-tab" id="tab-signup" onclick="switchAuthTab('signup')">Sign Up</button>
+            </div>
+            <!-- Login Form -->
+            <form class="auth-form" id="loginForm" onsubmit="handleLogin(event)">
+                <h2>Welcome Back 👋</h2>
+                <p>Log in to access your WasteWise dashboard</p>
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" placeholder="you@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn-primary btn-glow btn-full">Log In</button>
+                <p class="auth-switch">Don't have an account? <a href="#"
+                        onclick="switchAuthTab('signup');return false;">Sign up</a></p>
+            </form>
+            <!-- Signup Form -->
+            <form class="auth-form" id="signupForm" style="display:none;" onsubmit="handleSignup(event)">
+                <h2>Join WasteWise 🌱</h2>
+                <p>Create an account to start scanning</p>
+                <div class="form-group">
+                    <label for="signupName">Full Name</label>
+                    <input type="text" id="signupName" placeholder="Your name" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupEmail">Email</label>
+                    <input type="email" id="signupEmail" placeholder="you@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupPassword">Password</label>
+                    <input type="password" id="signupPassword" placeholder="Create a password" required>
+                </div>
+                <button type="submit" class="btn-primary btn-glow btn-full">Create Account</button>
+                <p class="auth-switch">Already have an account? <a href="#"
+                        onclick="switchAuthTab('login');return false;">Log in</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- DASHBOARD PAGE (hidden until login) -->
+    <main id="dashboardPage" class="dashboard-page" style="display:none;">
+        <nav class="dash-nav">
+            <div class="nav-container">
+                <a href="#" class="nav-logo" onclick="goHome()">
+                    <span class="logo-icon">♻️</span>
+                    <span class="logo-text">Waste<span class="logo-highlight">Wise</span></span>
+                </a>
+                <div class="dash-nav-right">
+                    <span class="dash-user" id="dashUserName">User</span>
+                    <button class="btn-logout" onclick="handleLogout()">Log Out</button>
+                </div>
+            </div>
+        </nav>
+
+        <div class="dash-content">
+            <!-- Dashboard Stats -->
+            <div class="dash-stats-row">
+                <div class="dash-stat-card glass-card">
+                    <div class="dash-stat-icon" style="background: linear-gradient(135deg, #00d4aa, #00b4d8);">📊</div>
+                    <div class="dash-stat-info">
+                        <span class="dash-stat-value" id="dashTotalScans">0</span>
+                        <span class="dash-stat-label">Total Scans</span>
+                    </div>
+                </div>
+                <div class="dash-stat-card glass-card">
+                    <div class="dash-stat-icon" style="background: linear-gradient(135deg, #7c5cfc, #a78bfa);">💰</div>
+                    <div class="dash-stat-info">
+                        <span class="dash-stat-value" id="dashTotalValue">₹0</span>
+                        <span class="dash-stat-label">Value Found</span>
+                    </div>
+                </div>
+                <div class="dash-stat-card glass-card">
+                    <div class="dash-stat-icon" style="background: linear-gradient(135deg, #00b4d8, #48cae4);">🌿</div>
+                    <div class="dash-stat-info">
+                        <span class="dash-stat-value" id="dashCO2">0 kg</span>
+                        <span class="dash-stat-label">CO₂ Saved</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scan Section -->
+            <div class="dash-scan-section glass-card">
+                <h2>🔍 Scan Your Waste</h2>
+                <p>Upload a photo and our AI will identify the item, assess condition, and estimate value.</p>
+                <div class="upload-zone" id="uploadZone" onclick="document.getElementById('fileInput').click()">
+                    <input type="file" id="fileInput" accept="image/*" style="display:none"
+                        onchange="handleFileUpload(event)">
+                    <div class="upload-icon" id="uploadIcon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.5">
+                            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12" />
+                        </svg>
+                    </div>
+                    <img id="uploadPreview" class="upload-preview" style="display:none" alt="preview">
+                    <p class="upload-text" id="uploadText">Click to upload or drag & drop</p>
+                    <span class="upload-hint">Supports: JPG, PNG, WebP</span>
+                </div>
+                <button class="btn-primary btn-glow btn-full" id="scanBtn" onclick="performScan()" disabled>
+                    <span id="scanBtnText">🧠 Analyze with AI</span>
+                </button>
+            </div>
+
+            <!-- Scan Result -->
+            <div class="dash-result glass-card" id="scanResult" style="display:none;">
+                <div class="result-header">
+                    <h2>🎯 AI Analysis Result</h2>
+                    <span class="result-confidence" id="resultConfidence">98% Match</span>
+                </div>
+                <div class="result-body">
+                    <div class="result-image-wrap">
+                        <img id="resultImage" alt="Scanned item" class="result-image">
+                    </div>
+                    <div class="result-details">
+                        <div class="result-detail-row">
+                            <span class="result-label">Object</span>
+                            <span class="result-value" id="resultObject">-</span>
+                        </div>
+                        <div class="result-detail-row">
+                            <span class="result-label">Material</span>
+                            <span class="result-value" id="resultMaterial">-</span>
+                        </div>
+                        <div class="result-detail-row">
+                            <span class="result-label">Condition</span>
+                            <span class="result-value" id="resultCondition">-</span>
+                        </div>
+                        <div class="result-detail-row highlight">
+                            <span class="result-label">Estimated Value</span>
+                            <span class="result-value value-highlight" id="resultValue">-</span>
+                        </div>
+                        <div class="result-detail-row">
+                            <span class="result-label">Best Option</span>
+                            <span class="result-value" id="resultOption">-</span>
+                        </div>
+                        <div class="result-detail-row">
+                            <span class="result-label">CO₂ Impact</span>
+                            <span class="result-value" id="resultCO2">-</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="result-map glass-card" id="resultMap">
+                    <h4>📍 Nearest Recycling Centers</h4>
+                    <div class="map-placeholder">
+                        <div class="map-pin" style="top:30%;left:25%;">
+                            <span class="pin-label">♻️ GreenRecycle Hub — 1.2 km</span>
+                        </div>
+                        <div class="map-pin" style="top:55%;left:60%;">
+                            <span class="pin-label">🔧 TechFix Repairs — 2.1 km</span>
+                        </div>
+                        <div class="map-pin" style="top:40%;left:75%;">
+                            <span class="pin-label">🏭 MetalWorks Scrap — 3.5 km</span>
+                        </div>
+                        <div class="map-grid"></div>
+                    </div>
+                </div>
+                <!-- Recommendation Section (dynamically populated by JS) -->
+                <div class="result-recommendation" id="resultRecommendation" style="display:none;"></div>
+                <button class="btn-secondary btn-full" onclick="resetScan()">Scan Another Item</button>
+            </div>
+
+            <!-- Scan History -->
+            <div class="dash-history glass-card">
+                <h2>📜 Scan History</h2>
+                <div class="history-list" id="historyList">
+                    <div class="history-empty">
+                        <span>No scans yet. Upload your first waste item above!</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script src="app2.js"></script>
+</body>
+
+</html>

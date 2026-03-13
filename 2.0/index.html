@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="SwapCircle - A peer-to-peer marketplace for swapping and renting everyday items to promote circular economy.">
+  <title>SwapCircle — Swap, Rent, Reduce</title>
+  <link rel="stylesheet" href="styles1.css">
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>♻️</text></svg>">
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+
+<body>
+
+  <!-- Animated Background -->
+  <div class="bg-animation">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-brand" onclick="navigate('landing')">
+      <div class="logo-icon">♻️</div>
+      <span>SwapCircle</span>
+    </div>
+
+    <button class="mobile-nav-toggle" id="mobileNavToggle" onclick="toggleMobileNav()">☰</button>
+
+    <!-- Logged OUT nav -->
+    <ul class="nav-links" id="navGuest">
+      <li><a href="#" onclick="navigate('landing')" class="active" data-page="landing">Home</a></li>
+      <li><a href="#" onclick="openModal('login')">Log In</a></li>
+      <li><a href="#" onclick="openModal('signup')" class="btn-nav-primary">Sign Up</a></li>
+    </ul>
+
+    <!-- Logged IN nav -->
+    <ul class="nav-links" id="navUser" style="display:none;">
+      <li><a href="#" onclick="navigate('marketplace')" data-page="marketplace">Marketplace</a></li>
+      <li><a href="#" onclick="navigate('upload')" data-page="upload">Upload</a></li>
+      <li><a href="#" onclick="navigate('messages')" data-page="messages">💬 Messages</a></li>
+      <li><a href="#" onclick="navigate('matches')" data-page="matches">AI Matches</a></li>
+      <li><a href="#" onclick="navigate('impact')" data-page="impact">Impact</a></li>
+      <li><a href="#" onclick="navigate('profile')" data-page="profile">Profile</a></li>
+      <li>
+        <div class="notif-bell-wrap">
+          <button class="notif-bell" onclick="toggleNotifDropdown(event)">🔔<span class="notif-badge" id="notifBadge"
+              style="display:none;">0</span></button>
+          <div class="notif-dropdown" id="notifDropdown">
+            <div class="notif-dropdown-header">
+              <h4>Notifications</h4>
+              <button onclick="markAllRead()" class="notif-mark-read">Mark all read</button>
+            </div>
+            <div class="notif-dropdown-body" id="notifList"></div>
+          </div>
+        </div>
+      </li>
+      <li><button onclick="logout()" class="btn-sm btn-secondary" style="margin-left:4px;">Log Out</button></li>
+    </ul>
+  </nav>
+
+  <!-- ========== AUTH MODALS ========== -->
+  <!-- Login Modal -->
+  <div class="modal-overlay" id="loginModal">
+    <div class="modal glass">
+      <button class="modal-close" onclick="closeModals()">✕</button>
+      <h2>Welcome back</h2>
+      <p class="modal-subtitle">Log in to continue swapping</p>
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label for="loginEmail">Email</label>
+          <input type="email" id="loginEmail" placeholder="you@example.com" required>
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" placeholder="••••••••" required>
+          <div class="form-error" id="loginError"></div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Log In</button>
+      </form>
+      <p class="modal-footer">Don't have an account? <a onclick="openModal('signup')">Sign up</a></p>
+    </div>
+  </div>
+
+  <!-- Signup Modal -->
+  <div class="modal-overlay" id="signupModal">
+    <div class="modal glass">
+      <button class="modal-close" onclick="closeModals()">✕</button>
+      <h2>Create account</h2>
+      <p class="modal-subtitle">Join the circular economy</p>
+      <form id="signupForm" onsubmit="handleSignup(event)">
+        <div class="form-group">
+          <label for="signupName">Full Name</label>
+          <input type="text" id="signupName" placeholder="Alex Johnson" required>
+        </div>
+        <div class="form-group">
+          <label for="signupEmail">Email</label>
+          <input type="email" id="signupEmail" placeholder="you@example.com" required>
+        </div>
+        <div class="form-group">
+          <label for="signupLocation">City / Location</label>
+          <input type="text" id="signupLocation" placeholder="New York, NY" required>
+        </div>
+        <div class="form-group">
+          <label for="signupPassword">Password</label>
+          <input type="password" id="signupPassword" placeholder="min 6 characters" minlength="6" required>
+          <div class="form-error" id="signupError"></div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Create Account</button>
+      </form>
+      <p class="modal-footer">Already have an account? <a onclick="openModal('login')">Log in</a></p>
+    </div>
+  </div>
+
+  <!-- Edit Profile Modal -->
+  <div class="modal-overlay" id="editProfileModal">
+    <div class="modal glass">
+      <button class="modal-close" onclick="closeModals()">✕</button>
+      <h2>✏️ Edit Profile</h2>
+      <p class="modal-subtitle">Update your info and avatar</p>
+      <form id="editProfileForm" onsubmit="handleEditProfile(event)">
+        <div class="avatar-upload-section">
+          <div class="avatar-preview" id="avatarPreview" onclick="document.getElementById('avatarInput').click()">
+            <span id="avatarPreviewContent">📷</span>
+          </div>
+          <input type="file" id="avatarInput" accept="image/*" onchange="previewAvatar(event)" style="display:none;">
+          <p class="avatar-hint">Click to upload avatar</p>
+        </div>
+        <div class="form-group">
+          <label for="editName">Full Name</label>
+          <input type="text" id="editName" placeholder="Your name" required>
+        </div>
+        <div class="form-group">
+          <label for="editLocation">City / Location</label>
+          <input type="text" id="editLocation" placeholder="New York, NY" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Save Changes</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========== LANDING PAGE ========== -->
+  <div class="page active" id="page-landing">
+    <section class="hero">
+      <div class="hero-badge">🌱 Promoting Circular Economy</div>
+      <h1>Swap It. Rent It.<br><span class="gradient-text">Save The Planet.</span></h1>
+      <p>Join thousands of people sharing clothes, tools, books and more. Reduce waste, save money, and build community
+        — one swap at a time.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" onclick="openModal('signup')">Get Started Free →</button>
+        <button class="btn btn-secondary" onclick="navigate('marketplace')">Browse Items</button>
+      </div>
+      <div class="stats-row">
+        <div class="stat-item">
+          <span class="stat-number" id="heroItemsShared">12,450</span>
+          <span class="stat-label">Items Shared</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" data-count="3200">3,200+</span>
+          <span class="stat-label">Active Users</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" id="heroCO2Saved">8,700 kg</span>
+          <span class="stat-label">CO₂ Saved</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="features-section">
+      <h2>How SwapCircle Works</h2>
+      <div class="features-grid">
+        <div class="feature-card glass">
+          <div class="feature-icon purple">📸</div>
+          <h3>Upload Items</h3>
+          <p>Snap a photo of items you no longer need. Our AI categorizes them automatically.</p>
+        </div>
+        <div class="feature-card glass">
+          <div class="feature-icon teal">🤖</div>
+          <h3>AI Matching</h3>
+          <p>Our smart algorithm finds perfect swap matches based on your needs and location.</p>
+        </div>
+        <div class="feature-card glass">
+          <div class="feature-icon pink">🔄</div>
+          <h3>Swap or Rent</h3>
+          <p>Connect with nearby users to swap items for free or rent them at affordable rates.</p>
+        </div>
+        <div class="feature-card glass">
+          <div class="feature-icon orange">🌍</div>
+          <h3>Track Impact</h3>
+          <p>See how your sharing saves resources and reduces waste in real-time.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ========== MARKETPLACE PAGE ========== -->
+  <div class="page" id="page-marketplace">
+    <div class="section-header">
+      <h2>🛍️ Marketplace</h2>
+      <button class="btn btn-primary btn-sm" onclick="navigate('upload')">+ Upload Item</button>
+    </div>
+
+    <div class="search-filter-bar">
+      <div class="search-input-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Search items..." oninput="filterItems()">
+      </div>
+      <div class="filter-pills">
+        <button class="filter-pill active" onclick="setFilter('all', this)">All</button>
+        <button class="filter-pill" onclick="setFilter('Clothes', this)">👕 Clothes</button>
+        <button class="filter-pill" onclick="setFilter('Tools', this)">🔧 Tools</button>
+        <button class="filter-pill" onclick="setFilter('Books', this)">📚 Books</button>
+        <button class="filter-pill" onclick="setFilter('Electronics', this)">💻 Electronics</button>
+        <button class="filter-pill" onclick="setFilter('Sports', this)">⚽ Sports</button>
+        <button class="filter-pill" onclick="setFilter('Other', this)">📦 Other</button>
+      </div>
+    </div>
+
+    <div class="items-grid" id="itemsGrid"></div>
+  </div>
+
+  <!-- ========== UPLOAD PAGE ========== -->
+  <div class="page" id="page-upload">
+    <div class="upload-form glass">
+      <h2>📸 Upload an Item</h2>
+      <p class="form-subtitle">Share something you no longer need with the community</p>
+
+      <form id="uploadForm" onsubmit="handleUpload(event)">
+        <div class="image-upload-area" id="imageUploadArea" onclick="document.getElementById('itemImage').click()">
+          <div class="upload-icon">📷</div>
+          <div class="upload-text">Click or drag to upload a photo</div>
+          <div class="upload-hint">JPG, PNG up to 5MB</div>
+          <input type="file" id="itemImage" accept="image/*" onchange="previewImage(event)">
+        </div>
+
+        <div class="form-group">
+          <label for="itemTitle">Item Name</label>
+          <input type="text" id="itemTitle" placeholder="e.g. Vintage Denim Jacket" required>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="itemCategory">Category</label>
+            <select id="itemCategory" required>
+              <option value="">Select category</option>
+              <option value="Clothes">👕 Clothes</option>
+              <option value="Tools">🔧 Tools</option>
+              <option value="Books">📚 Books</option>
+              <option value="Electronics">💻 Electronics</option>
+              <option value="Sports">⚽ Sports</option>
+              <option value="Other">📦 Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="itemType">Listing Type</label>
+            <select id="itemType" required>
+              <option value="">Select type</option>
+              <option value="swap">🔄 Swap</option>
+              <option value="rent">💰 Rent</option>
+              <option value="both">🤝 Both</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="itemCondition">Condition</label>
+            <select id="itemCondition" required>
+              <option value="">Select condition</option>
+              <option value="Like New">Like New</option>
+              <option value="Good">Good</option>
+              <option value="Fair">Fair</option>
+              <option value="Well-loved">Well-loved</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="itemPrice">Rent Price ($/day)</label>
+            <input type="number" id="itemPrice" placeholder="0 if swap only" min="0" step="0.5">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="itemDesc">Description</label>
+          <textarea id="itemDesc" placeholder="Describe your item — size, color, any notable features..."
+            rows="3"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Publish Item →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========== ITEM DETAIL PAGE ========== -->
+  <div class="page" id="page-detail">
+    <button class="btn btn-secondary btn-sm" onclick="navigate('marketplace')" style="margin-bottom:24px;">← Back to
+      Marketplace</button>
+    <div class="item-detail" id="itemDetailContent"></div>
+    <div class="comments-section" id="itemComments"></div>
+    <div class="matches-section" id="itemMatches"></div>
+  </div>
+
+  <!-- ========== AI MATCHES PAGE ========== -->
+  <div class="page" id="page-matches">
+    <div class="section-header">
+      <div>
+        <h2>🤖 AI-Powered Matches</h2>
+        <p style="color:var(--text-secondary);font-size:0.9rem;margin-top:4px;">Smart suggestions based on your items,
+          needs, and location</p>
+      </div>
+      <button class="btn btn-secondary btn-sm" onclick="generateMatches()">🔄 Refresh Matches</button>
+    </div>
+    <div id="matchesContainer"></div>
+  </div>
+
+  <!-- ========== MESSAGES PAGE ========== -->
+  <div class="page" id="page-messages">
+    <div class="section-header">
+      <h2>💬 Messages</h2>
+    </div>
+    <div class="messages-layout">
+      <div class="conversations-list" id="conversationsList"></div>
+      <div class="chat-area" id="chatArea">
+        <div class="chat-empty-state">
+          <div class="empty-icon">💬</div>
+          <h3>Select a conversation</h3>
+          <p>Choose a chat from the left to start messaging</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== IMPACT PAGE ========== -->
+  <div class="page" id="page-impact">
+    <div class="impact-hero">
+      <h1>🌍 Your Impact</h1>
+      <p>Every swap counts. See how the SwapCircle community is making a difference.</p>
+    </div>
+
+    <div class="impact-stats-grid">
+      <div class="impact-stat-card glass">
+        <div class="impact-icon">📦</div>
+        <div class="impact-number" id="impactItems">0</div>
+        <div class="impact-label">Items Saved from Landfill</div>
+      </div>
+      <div class="impact-stat-card glass">
+        <div class="impact-icon">🌱</div>
+        <div class="impact-number" id="impactCO2">0 kg</div>
+        <div class="impact-label">CO₂ Emissions Prevented</div>
+      </div>
+      <div class="impact-stat-card glass">
+        <div class="impact-icon">💧</div>
+        <div class="impact-number" id="impactWater">0 L</div>
+        <div class="impact-label">Water Saved</div>
+      </div>
+      <div class="impact-stat-card glass">
+        <div class="impact-icon">⭐</div>
+        <div class="impact-number" id="impactScore">0</div>
+        <div class="impact-label">Community EcoScore</div>
+      </div>
+    </div>
+
+    <div class="impact-stories">
+      <div class="section-header">
+        <h2>📖 Impact Stories</h2>
+      </div>
+      <!-- Add Story Form (logged in only) -->
+      <div class="add-story-form glass" id="addStoryForm" style="display:none;">
+        <h4>✍️ Share Your Impact Story</h4>
+        <form onsubmit="addUserStory(event)">
+          <div class="form-group">
+            <textarea id="storyText" placeholder="Tell the community how SwapCircle helped you make a difference..."
+              rows="3" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm">Share Story →</button>
+        </form>
+      </div>
+      <div id="storiesContainer"></div>
+    </div>
+  </div>
+
+  <!-- ========== PROFILE PAGE ========== -->
+  <div class="page" id="page-profile">
+    <div id="profileContent"></div>
+  </div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app1.js"></script>
+</body>
+
+</html>
